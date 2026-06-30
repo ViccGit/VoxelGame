@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://lmaog24dmxgm"]
+
+[ext_resource type="Script" uid="uid://cr4qmra15iauk" path="res://world/World.cs" id="1_4717r"]
+[ext_resource type="PackedScene" uid="uid://dihxw7k013mwy" path="res://terrain/terrain.tscn" id="2_h5o24"]
+[ext_resource type="Script" uid="uid://b34deq70b3l5k" path="res://client/Hud.cs" id="3_mmdvd"]
+[ext_resource type="Script" uid="uid://glluradrnye0" path="res://world/SkyManager.cs" id="4_h5o24"]
+
+[sub_resource type="Environment" id="Environment_aqk2v"]
+background_mode = 2
+ambient_light_source = 3
+ambient_light_color = Color(1, 1, 1, 1)
+ambient_light_energy = 0.0
+reflected_light_source = 2
+fog_enabled = true
+fog_mode = 1
+fog_density = 0.5
+fog_sky_affect = 0.1
+fog_depth_begin = 50.0
+volumetric_fog_enabled = true
+
+[node name="World" type="Node3D" unique_id=1759052442]
+script = ExtResource("1_4717r")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1793219882]
+visible = false
+
+[node name="Terrain" parent="." unique_id=1621235113 instance=ExtResource("2_h5o24")]
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=944660168]
+script = ExtResource("3_mmdvd")
+
+[node name="SkyManager" type="Node3D" parent="." unique_id=1974782160]
+script = ExtResource("4_h5o24")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="SkyManager" unique_id=1152792742]
+environment = SubResource("Environment_aqk2v")
+
+[node name="Sun" type="DirectionalLight3D" parent="SkyManager" unique_id=848228288]
+shadow_enabled = true
+directional_shadow_max_distance = 500.0
+
+[editable path="Terrain"]

@@ -1,0 +1,6 @@
+{
+  "parent": "core:cube_all",
+  "textures": {
+	"all": "block/rocky_dirt"
+  }
+}

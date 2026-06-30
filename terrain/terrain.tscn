@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://dihxw7k013mwy"]
+
+[ext_resource type="Script" uid="uid://rew5ejdt2wiv" path="res://terrain/Terrain.cs" id="1_0u6kl"]
+[ext_resource type="PackedScene" uid="uid://v8guucucxd5u" path="res://terrain/chunk_manager.tscn" id="2_avahw"]
+
+[node name="Terrain" type="Node3D" unique_id=1621235113]
+script = ExtResource("1_0u6kl")
+Dimensions = null
+Wireframe = null
+
+[node name="ChunkManager" parent="." unique_id=1754180036 instance=ExtResource("2_avahw")]

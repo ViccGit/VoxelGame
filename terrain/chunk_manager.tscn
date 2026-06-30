@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://v8guucucxd5u"]
+
+[ext_resource type="Script" uid="uid://bwkpm0qcqg6g8" path="res://terrain/ChunkManager.cs" id="1_c5l1p"]
+[ext_resource type="Script" uid="uid://cgnhfnodyuhxs" path="res://mesh/GreedyMeshing.cs" id="2_c5l1p"]
+[ext_resource type="Script" uid="uid://c0awrdmf31rm7" path="res://terrain/HeightMap.cs" id="3_gpxps"]
+[ext_resource type="Script" uid="uid://0g8qmh31mafu" path="res://terrain/HeightMapTerrain.cs" id="4_jpi3m"]
+
+[sub_resource type="Resource" id="Resource_basad"]
+script = ExtResource("2_c5l1p")
+metadata/_custom_type_script = "uid://cgnhfnodyuhxs"
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_474uo"]
+
+[sub_resource type="Resource" id="Resource_o68xo"]
+script = ExtResource("3_gpxps")
+Noise = SubResource("FastNoiseLite_474uo")
+metadata/_custom_type_script = "uid://c0awrdmf31rm7"
+
+[sub_resource type="Resource" id="Resource_5sxa6"]
+script = ExtResource("4_jpi3m")
+Noise = SubResource("Resource_o68xo")
+metadata/_custom_type_script = "uid://0g8qmh31mafu"
+
+[node name="ChunkManager" type="Node2D" unique_id=1754180036]
+script = ExtResource("1_c5l1p")
+MeshingAlgorithm = SubResource("Resource_basad")
+TerrainAlgorithm = SubResource("Resource_5sxa6")

@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://du54e235lo1c2"]
+
+[ext_resource type="PackedScene" uid="uid://bb6k2n8uan0vi" path="res://entity/Entity.tscn" id="1_hsefk"]
+[ext_resource type="Script" uid="uid://bosj6re71ldig" path="res://entity/player.gd" id="2_xlvtu"]
+
+[node name="Player" unique_id=1988466068 instance=ExtResource("1_hsefk")]
+script = ExtResource("2_xlvtu")
+mouse_sensitivity = 0.002
+jump_velocity = 6.0
+
+[node name="CameraPivot" type="Node3D" parent="." index="3" unique_id=1769873204]
+
+[node name="Camera3D" type="Camera3D" parent="CameraPivot" index="0" unique_id=547155598]
+
+[node name="RayCast3D" type="RayCast3D" parent="CameraPivot/Camera3D" index="0" unique_id=2124705130]

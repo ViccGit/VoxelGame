@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://du54e235lo1c2"]
+
+[ext_resource type="PackedScene" uid="uid://bb6k2n8uan0vi" path="res://entity/Entity.tscn" id="1_hsefk"]
+[ext_resource type="Script" uid="uid://d28mbpmvntowe" path="res://entity/Player.cs" id="2_qd8qs"]
+[ext_resource type="Script" uid="uid://deveyamgln34d" path="res://entity/InteractionCast.cs" id="3_3hik6"]
+
+[node name="Player" unique_id=1988466068 instance=ExtResource("1_hsefk")]
+script = ExtResource("2_qd8qs")
+MouseSensitivity = 0.002
+
+[node name="CameraPivot" type="Node3D" parent="." index="2" unique_id=1769873204]
+
+[node name="Camera3D" type="Camera3D" parent="CameraPivot" index="0" unique_id=547155598]
+current = true
+
+[node name="RayCast3D" type="RayCast3D" parent="CameraPivot/Camera3D" index="0" unique_id=2124705130]
+target_position = Vector3(0, 0, -5)
+script = ExtResource("3_3hik6")
+
+[node name="SelectionBox" type="MeshInstance3D" parent="." index="3" unique_id=298234503]
+cast_shadow = 0

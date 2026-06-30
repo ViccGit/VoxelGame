@@ -1,0 +1,9 @@
+{
+	"id": "core:player",
+	"health": 20,
+	"speed": 10.0,
+	"collision_radius": 0.8,
+	"collision_height": 1.8,
+	"model": "",
+	"script": ""
+}

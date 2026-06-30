@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://lmaog24dmxgm"]
+
+[ext_resource type="Script" uid="uid://cxdvxlxr0cl78" path="res://world.gd" id="1_036b0"]
+[ext_resource type="PackedScene" uid="uid://dihxw7k013mwy" path="res://terrain.tscn" id="6_dwbse"]
+[ext_resource type="PackedScene" uid="uid://dx5tcukr025cy" path="res://player.tscn" id="7_pkg7o"]
+
+[node name="World" type="Node3D" unique_id=1759052442]
+script = ExtResource("1_036b0")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1793219882]
+visible = false
+
+[node name="Terrain" parent="." unique_id=1621235113 instance=ExtResource("6_dwbse")]
+color_array = Dictionary[int, Color]({
+0: Color(0.8253506, 0.87777215, 0, 1),
+1: Color(0, 1, 0, 1),
+2: Color(0.1439788, 0.1593157, 0.15207705, 1),
+3: Color(1, 1, 1, 1),
+4: Color(0, 0, 0, 0)
+})
+
+[node name="Player" parent="." unique_id=1796444010 instance=ExtResource("7_pkg7o")]
+transform = Transform3D(1, 0, 0, 0, 0.999506, 0.031428188, 0, -0.031428188, 0.999506, 0, 422.1712, 459.08484)
+
+[editable path="Terrain"]
+[editable path="Player"]
